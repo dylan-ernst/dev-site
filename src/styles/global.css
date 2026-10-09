@@ -1,4 +1,43 @@
 /* ============================================================
+   Libron (SIL OFL) - self-hosted from public/fonts.
+   Used for body prose only, via --font-read.
+   Ships only 400 and 700, so each face claims a weight range:
+   the browser picks a real file instead of synthesizing a faux
+   bold for any heavier weight that lands on prose.
+   ============================================================ */
+@font-face {
+  font-family: 'Libron';
+  src: url('/fonts/Libron-Regular.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libron';
+  src: url('/fonts/Libron-Italic.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libron';
+  src: url('/fonts/Libron-Bold.woff2') format('woff2');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libron';
+  src: url('/fonts/Libron-BoldItalic.woff2') format('woff2');
+  font-weight: 600 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ============================================================
    Design tokens: GrayScale palette ("ink" ramp, white accent)
    Re-skin the whole site from this block.
    ============================================================ */
@@ -18,6 +57,9 @@
   --ink-950: #0a0a0b;
 
   --font: 'Montserrat', system-ui, -apple-system, sans-serif;
+  /* Long-form prose only (paragraphs + bullets). Headings, labels,
+     buttons and tags stay on --font. */
+  --font-read: 'Libron', Georgia, 'Times New Roman', serif;
   --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
   --tracking-label: 0.25em;
   --max-width: 1120px;
@@ -404,6 +446,7 @@ img {
 }
 
 .hero__tagline {
+  font-family: var(--font-read);
   max-width: 560px;
   color: var(--ink-300);
   font-size: 1.02rem;
@@ -460,6 +503,7 @@ img {
 }
 
 .about__text p {
+  font-family: var(--font-read);
   color: var(--ink-300);
   margin-bottom: 20px;
 }
@@ -641,6 +685,7 @@ img {
 }
 
 .project__desc {
+  font-family: var(--font-read);
   color: var(--ink-300);
   font-size: 0.94rem;
   margin-bottom: 22px;
@@ -832,6 +877,7 @@ img {
 }
 
 .exp__bullets li {
+  font-family: var(--font-read);
   color: var(--ink-200);
   font-size: 0.92rem;
 }
@@ -863,6 +909,7 @@ img {
 }
 
 .contact__lead {
+  font-family: var(--font-read);
   max-width: 520px;
   margin: 0 auto 36px;
   color: var(--ink-300);
